@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wfRi/4u9wl+DbW/HjJCPM+2/pppyR7Hqe9MNRxuptkk=' 'sha256-nnf18oZlDFfv8KB7k21sQwLLRJXWt2m6cJmwZqKZ7fI='; style-src 'sha256-OvtKV8Fwo0Iaat9L6+Ur4Ogu7eHJvA4YVC9KuXYZPXk='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demo ficticia de Gesto</title>
+<style>
+:root { color-scheme: light; --tinta: #17212b; --tenue: #56626e; --fondo: #edf1f4; --papel: #fff; --borde: #d3dbe2; --accion: #1a5fb4; --dato: #257de0; --critico: #b42318; --alerta: #855300; --bien: #17713f; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font: 16px/1.5 "Avenir Next", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; }
+#franja { position: sticky; top: 0; z-index: 3; margin: 0; padding: 6px 16px; background: #ffd84d; color: #332600; font-size: 14px; text-align: center; }
+#app { display: grid; grid-template-columns: 208px minmax(0, 1fr); min-height: calc(100vh - 33px); }
+#app:has(> .portada) { grid-template-columns: minmax(0, 1fr); }
+nav { position: sticky; top: 33px; align-self: start; display: flex; flex-direction: column; gap: 2px; height: calc(100vh - 33px); overflow-y: auto; padding: 20px 12px; background: var(--papel); border-right: 1px solid var(--borde); }
+.logo { margin: 0 0 16px; padding: 0 12px; font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+small { display: block; color: var(--tenue); font-size: 13px; font-weight: 400; letter-spacing: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+nav button { min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: none; text-align: left; }
+nav button:hover { background: var(--fondo); }
+nav button[aria-current] { background: var(--tinta); color: #fff; }
+nav .reinicio { margin-top: auto; color: var(--tenue); }
+main { width: 100%; max-width: 1180px; padding: 28px 32px 72px; }
+h1 { margin: 0; font-size: 28px; line-height: 1.2; letter-spacing: -.02em; }
+h1:focus { outline: none; }
+h2 { margin: 0 0 12px; font-size: 17px; line-height: 1.3; }
+.entrada { max-width: 62ch; margin: 6px 0 20px; color: var(--tenue); }
+section { margin-bottom: 24px; }
+.portada { max-width: 560px; margin: 12vh auto 0; }
+.portada .logo { padding: 0; }
+.fichas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 28px; background: var(--papel); border: 1px solid var(--borde); border-radius: 10px; overflow: hidden; }
+.id { white-space: nowrap; }
+.ficha { display: flex; flex-direction: column; justify-content: space-between; padding: 16px 18px; border: 0; border-left: 1px solid var(--borde); background: none; text-align: left; }
+.ficha:first-child { border-left: 0; }
+.ficha:hover { background: #f7f9fb; }
+.ficha strong { display: block; font-size: 26px; line-height: 1.3; letter-spacing: -.02em; }
+.dos { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; }
+#tendencia { position: relative; }
+#tendencia svg { display: block; touch-action: pan-y; }
+svg text { fill: var(--tenue); font-size: 12px; }
+svg .fuerte { fill: var(--tinta); font-weight: 600; }
+.guia { stroke: var(--borde); }
+.linea { fill: none; stroke: var(--dato); stroke-width: 2; stroke-linejoin: round; }
+.area { fill: var(--dato); opacity: .1; }
+.punto { fill: var(--dato); stroke: var(--fondo); stroke-width: 2; }
+.cruz { stroke: var(--tenue); }
+.globo { position: absolute; top: -8px; padding: 4px 10px; border-radius: 6px; background: var(--tinta); color: #fff; font-size: 13px; white-space: nowrap; pointer-events: none; }
+summary { min-height: 32px; color: var(--accion); cursor: pointer; }
+.pendientes, .pedidos, .motivos { margin: 0; padding: 0; list-style: none; }
+.pendientes li { padding: 12px 0; border-top: 1px solid var(--borde); }
+.enlace { padding: 0; border: 0; background: none; color: var(--accion); text-decoration: underline; text-underline-offset: 3px; }
+.pedidos > li { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 10px; padding: 16px 18px; background: var(--papel); border: 1px solid var(--borde); border-radius: 10px; }
+.pedidos h2 { margin: 0; }
+.pedidos p { margin: 8px 0 0; }
+.motivos { margin-top: 8px; color: var(--critico); }
+.cierre { display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: 10px; }
+.cierre strong { font-size: 18px; font-variant-numeric: tabular-nums; }
+.primario, .secundario { min-height: 40px; padding: 0 16px; border: 1px solid var(--accion); border-radius: 8px; background: var(--papel); color: var(--accion); font-weight: 600; white-space: nowrap; }
+.primario { background: var(--accion); color: #fff; }
+.primario:hover { background: #154c91; }
+.secundario:hover { background: #e9f1fb; }
+.desliza { overflow-x: auto; background: var(--papel); border: 1px solid var(--borde); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 14px; border-top: 1px solid var(--borde); text-align: left; vertical-align: middle; }
+thead th { border-top: 0; color: var(--tenue); font-size: 13px; font-weight: 600; white-space: nowrap; }
+thead .num { white-space: normal; }
+tbody th { font-weight: 600; white-space: nowrap; }
+tbody th .monograma + span { display: inline-block; vertical-align: middle; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ancha { min-width: 180px; width: 30%; }
+.barra { display: block; width: 100%; height: 20px; }
+.barra .pista { fill: #e8edf2; }
+.barra .dato { fill: var(--dato); }
+.barra .meta { stroke: var(--tinta); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.conbarra { display: grid; grid-template-columns: minmax(40px, 1fr) 84px; align-items: center; gap: 10px; text-align: right; font-variant-numeric: tabular-nums; }
+.leyenda { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--tenue); font-size: 13px; }
+.m-dato { width: 14px; height: 10px; border-radius: 0 3px 3px 0; background: var(--dato); }
+.m-meta { width: 0; height: 14px; margin-left: 10px; border-left: 2px dashed var(--tinta); }
+.monograma { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-right: 10px; border-radius: 8px; background: var(--tinta); color: #fff; font-size: 13px; vertical-align: middle; }
+.sello { font-weight: 600; white-space: nowrap; }
+.critico, .rojo { color: var(--critico); } .alerta { color: var(--alerta); } .bien { color: var(--bien); }
+.etapas { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.etapas li { padding: 2px 10px; border: 1px solid var(--borde); border-radius: 6px; color: var(--tenue); white-space: nowrap; }
+.etapas .hecha { background: var(--fondo); }
+.etapas .actual { border-color: var(--tinta); background: var(--tinta); color: #fff; }
+#avisos { position: fixed; right: 20px; bottom: 20px; z-index: 4; max-width: min(420px, calc(100vw - 40px)); margin: 0; padding: 12px 16px; border-radius: 8px; background: var(--tinta); color: #fff; opacity: 0; pointer-events: none; transition: opacity .15s; }
+#avisos.visible { opacity: 1; }
+:focus-visible { outline: 3px solid #f2a600; outline-offset: 2px; }
+@media (max-width: 1100px) {
+  #app { display: block; }
+  nav { position: static; flex-flow: row wrap; height: auto; padding: 6px 8px; border-right: 0; border-bottom: 1px solid var(--borde); }
+  nav .logo { display: none; }
+  nav .reinicio { margin: 0 0 0 auto; }
+  main { padding: 20px 16px 72px; }
+  .fichas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ficha:nth-child(odd) { border-left: 0; } .ficha:nth-child(n + 3) { border-top: 1px solid var(--borde); }
+  .dos { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+@media (max-width: 560px) {
+  .ficha strong { font-size: 21px; }
+  .pedidos > li { flex-direction: column; gap: 12px; }
+  .cierre { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+@media (max-width: 820px) {
+  .desliza thead { display: none; }
+  .desliza table, .desliza tbody, .desliza tr, .desliza tbody th { display: block; }
+  .desliza tr { padding: 12px 14px; border-top: 1px solid var(--borde); }
+  .desliza tr:first-child { border-top: 0; }
+  .desliza th, .desliza td { padding: 0; border: 0; }
+  .desliza td { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: auto; min-width: 0; margin-top: 6px; text-align: right; }
+  .desliza td:empty { display: none; }
+  .desliza td::before { flex: none; content: attr(data-titulo); color: var(--tenue); font-size: 14px; }
+  .desliza td.ancha > div { flex: 1; max-width: 66%; }
+  .etapas { flex-wrap: wrap; justify-content: flex-end; }
+}
+</style>
+</head>
+<body>
+<p id="franja"><b>DEMO FICTICIA</b> Empresa, marcas, clientes y cifras inventadas</p>
+<div id="app"><main class="portada"><h1>La demo no arrancó</h1><p>El archivo cambió sin pasar por la validación, o este navegador bloquea los scripts. Genera de nuevo el archivo con <code>construir.mjs</code>.</p></main></div>
+<p id="avisos" role="status" aria-live="polite"></p>
+<script>
+// Núcleo de la demo ficticia. Sin red, sin almacenamiento y sin dependencias.
+// Falla cerrado: si el modo, el entorno o los datos no son los previstos, no arranca.
+(function (raiz) {
+  'use strict';
+
+  const SELLO = 'GESTO-DEMO-FICTICIA-V1';
+  const MODO = 'ficticio';
+  const ESTADOS = ['por revisar', 'aprobado'];
+  const ETAPAS = ['Preparando', 'En ruta', 'Entregado'];
+
+  class ErrorDemo extends Error {
+    constructor(codigo, detalle) { super(codigo + ': ' + detalle); this.codigo = codigo; this.detalle = detalle; }
+  }
+  const fallar = (codigo, detalle) => { throw new ErrorDemo(codigo, detalle); };
+
+  // Sin parámetro devuelve null (pantalla de entrada). Cualquier valor distinto de "ficticio" se rechaza.
+  function resolverModo(busqueda) {
+    const valores = new URLSearchParams(busqueda || '').getAll('modo');
+    if (!valores.length) return null;
+    if (valores.length > 1 || valores[0] !== MODO) fallar('MODO_NO_PERMITIDO', 'este archivo solo admite modo=' + MODO);
+    return MODO;
+  }
+
+  // window.Gesto es el espacio de nombres de la demo actual: si existe, las dos se están mezclando.
+  function verificarEntorno(ventana) {
+    if ('Gesto' in ventana) fallar('MEZCLA_DE_DEMOS', 'la demo actual está cargada en la misma página');
+  }
+
+  // Contrato cerrado: un campo que no esté aquí (nit, teléfono, correo, logo, chat...) invalida todo el fixture.
+  const CONTRATO = {
+    marcas: { id: 'id:MAR', nombre: 'texto', categoria: 'texto' },
+    productos: { id: 'id:PRO', marca: 'ref:marcas', nombre: 'texto', presentacion: 'texto', precio: 'precio', existencias: 'entero', ventaMes: 'positivo' },
+    regiones: { id: 'id:REG', nombre: 'texto', participacion: 'positivo', meta: 'precio' },
+    clientes: { id: 'id:CLI', nombre: 'texto', region: 'ref:regiones', cupo: 'precio', porVencer: 'dinero', vencido: 'dinero', vencidoMas60: 'dinero' },
+    pedidos: { id: 'id:PED', cliente: 'ref:clientes', estado: 'estado', lineas: 'lineas' },
+    despachos: { id: 'id:DES', pedido: 'ref:pedidos', vehiculo: 'texto', etapa: 'etapa' },
+  };
+  const CONTRATO_EMPRESA = { id: 'id:EMP', nombre: 'texto', actividad: 'texto' };
+  const RAIZ = ['sello', 'empresa', 'historicoVentas', ...Object.keys(CONTRATO)];
+
+  // Primero una lista cerrada de caracteres (deja fuera @, /, <, dígitos de otros alfabetos y espacios invisibles);
+  // después, formas que solo tienen sentido en datos reales.
+  const CARACTERES = /^[\p{Script=Latin}0-9 .,-]+$/u;
+  const PROHIBIDO = [
+    ['más de 4 dígitos: parece documento, teléfono o cuenta', /(?:\d\D*){5}/],
+    ['documento tributario o de identidad', /\b(?:nit|rut|c[eé]dula|c\.\s?c)(?![\p{L}])/iu],
+    ['razón social', /(?:^|\s)(?:s\.?\s?a\.?\s?s?\.?|ltda\.?|e\.?\s?s\.?\s?p\.?|inc\.?|corp\.?)(?=\s|$)/i],
+    ['dirección web', /www\.|[\p{L}\d]\.\p{L}{2,}/iu],
+    ['archivo incrustado', /base64/i],
+    ['sistema o canal real', /\b(?:sap|sapb1|sap-?hana|hana|cen|edi|whatsapp|chats?)\b/i],
+    ['placa de vehículo', /\b[A-Z]{3}[\s-]?\d{3}\b|\b[a-z]{3}-?\d{3}\b/],
+  ];
+
+  // Los montos son múltiplos de 100: un documento o teléfono guardado como número no suele serlo.
+  const esDinero = (v) => Number.isSafeInteger(v) && v >= 0 && v % 100 === 0;
+  const esObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+  function validarTexto(valor, ruta) {
+    if (typeof valor !== 'string' || !valor.trim() || valor.length > 80) fallar('TEXTO_INVALIDO', ruta);
+    if (!CARACTERES.test(valor)) fallar('PATRON_PROHIBIDO', ruta + ' (carácter no permitido)');
+    for (const [motivo, patron] of PROHIBIDO) if (patron.test(valor)) fallar('PATRON_PROHIBIDO', ruta + ' (' + motivo + ')');
+  }
+
+  function validarRegistro(registro, contrato, ruta, ids) {
+    if (!esObjeto(registro)) fallar('REGISTRO_INVALIDO', ruta);
+    for (const campo of Object.keys(registro)) if (!Object.hasOwn(contrato, campo)) fallar('CAMPO_NO_PERMITIDO', ruta + '.' + campo);
+    for (const [campo, tipo] of Object.entries(contrato)) {
+      const valor = registro[campo], aqui = ruta + '.' + campo, [clase, extra] = tipo.split(':');
+      if (clase === 'id') { if (typeof valor !== 'string' || !new RegExp('^FIC-' + extra + '-\\d{2,3}$').test(valor)) fallar('ID_NO_FICTICIO', aqui); }
+      else if (clase === 'ref') { if (!ids[extra].has(valor)) fallar('REFERENCIA_ROTA', aqui); }
+      else if (clase === 'texto') validarTexto(valor, aqui);
+      else if (clase === 'entero') { if (!Number.isSafeInteger(valor) || valor < 0) fallar('NUMERO_INVALIDO', aqui); }
+      else if (clase === 'positivo') { if (!Number.isSafeInteger(valor) || valor <= 0) fallar('NUMERO_INVALIDO', aqui); }
+      else if (clase === 'dinero') { if (!esDinero(valor)) fallar('NUMERO_INVALIDO', aqui); }
+      else if (clase === 'precio') { if (!esDinero(valor) || !valor) fallar('NUMERO_INVALIDO', aqui); }
+      else if (clase === 'estado') { if (!ESTADOS.includes(valor)) fallar('ESTADO_INVALIDO', aqui); }
+      else if (clase === 'etapa') { if (!ETAPAS.includes(valor)) fallar('ESTADO_INVALIDO', aqui); }
+      else if (clase === 'lineas') {
+        if (!Array.isArray(valor) || !valor.length) fallar('REGISTRO_INVALIDO', aqui);
+        valor.forEach((l, i) => validarRegistro(l, { producto: 'ref:productos', cantidad: 'positivo' }, aqui + '[' + i + ']', ids));
+      }
+    }
+  }
+
+  function validarFixture(f) {
+    if (!esObjeto(f) || f.sello !== SELLO) fallar('SELLO_FALTANTE', 'el conjunto de datos no lleva el sello ficticio');
+    for (const campo of Object.keys(f)) if (!RAIZ.includes(campo)) fallar('CAMPO_NO_PERMITIDO', campo);
+    validarRegistro(f.empresa, CONTRATO_EMPRESA, 'empresa', {});
+    if (!Array.isArray(f.historicoVentas) || f.historicoVentas.length !== 11 || f.historicoVentas.some((v) => !esDinero(v) || !v)) fallar('NUMERO_INVALIDO', 'historicoVentas');
+    const ids = {};
+    for (const coleccion of Object.keys(CONTRATO)) {
+      if (!Array.isArray(f[coleccion]) || !f[coleccion].length) fallar('COLECCION_VACIA', coleccion);
+      ids[coleccion] = new Set();
+      f[coleccion].forEach((r, i) => {
+        validarRegistro(r, CONTRATO[coleccion], coleccion + '[' + i + ']', ids);
+        if (ids[coleccion].has(r.id)) fallar('ID_REPETIDO', coleccion + '[' + i + ']');
+        ids[coleccion].add(r.id);
+      });
+    }
+    if (f.regiones.reduce((s, r) => s + r.participacion, 0) !== 100) fallar('NUMERO_INVALIDO', 'las participaciones por región no suman 100');
+    return f;
+  }
+
+  const copia = (v) => JSON.parse(JSON.stringify(v));
+  const suma = (lista, fn) => lista.reduce((s, x) => s + fn(x), 0);
+
+  // Todo cambio vive en memoria: reiniciar o recargar devuelve la demo a su punto de partida.
+  function crearDemo(fixture) {
+    const origen = JSON.stringify(validarFixture(fixture));
+    let e;
+    const reiniciar = () => { e = JSON.parse(origen); e.aprobadosEnVivo = []; };
+    reiniciar();
+
+    const buscar = (coleccion, id) => e[coleccion].find((x) => x.id === id) || fallar('REFERENCIA_ROTA', coleccion + ' ' + id);
+    const producto = (id) => buscar('productos', id), cliente = (id) => buscar('clientes', id), pedido = (id) => buscar('pedidos', id);
+    const valorLinea = (l) => producto(l.producto).precio * l.cantidad;
+    const totalPedido = (id) => suma(pedido(id).lineas, valorLinea);
+    const saldo = (id) => { const c = cliente(id); return c.porVencer + c.vencido + c.vencidoMas60; };
+    const cobertura = (id) => { const p = producto(id); return p.existencias / (p.ventaMes / 30); };
+    const nivel = (id) => { const d = cobertura(id); return d < 7 ? 'critico' : d < 14 ? 'reponer' : 'bien'; };
+
+    const ventaBase = () => suma(e.productos, (p) => p.precio * p.ventaMes);
+    const enVivo = (filtro) => suma(e.aprobadosEnVivo.filter(filtro), (v) => v.valor);
+    const ventasMes = () => ventaBase() + enVivo(() => true);
+    const ventasMarca = (id) => suma(e.productos.filter((p) => p.marca === id), (p) => p.precio * p.ventaMes) + enVivo((v) => v.marca === id);
+    const ventasRegion = (id) => ventaBase() * buscar('regiones', id).participacion / 100 + enVivo((v) => v.region === id);
+
+    function revisarPedido(id) {
+      const p = pedido(id), c = cliente(p.cliente), motivos = [];
+      if (c.vencidoMas60 > 0) motivos.push({ tipo: 'cartera', id: c.id, valor: c.vencidoMas60 });
+      const exceso = saldo(c.id) + totalPedido(id) - c.cupo;
+      if (exceso > 0) motivos.push({ tipo: 'cupo', id: c.id, valor: exceso });
+      for (const id of new Set(p.lineas.map((l) => l.producto))) { const falta = suma(p.lineas.filter((l) => l.producto === id), (l) => l.cantidad) - producto(id).existencias; if (falta > 0) motivos.push({ tipo: 'inventario', id, valor: falta }); }
+      return { aprobable: p.estado === 'por revisar' && !motivos.length, motivos };
+    }
+
+    function aprobarPedido(id) {
+      const p = pedido(id);
+      if (!revisarPedido(id).aprobable) fallar('PEDIDO_NO_APROBABLE', id);
+      const c = cliente(p.cliente);
+      c.porVencer += totalPedido(id);
+      for (const l of p.lineas) {
+        const pr = producto(l.producto);
+        pr.existencias -= l.cantidad;
+        e.aprobadosEnVivo.push({ region: c.region, marca: pr.marca, valor: valorLinea(l) });
+      }
+      p.estado = 'aprobado';
+      const n = Math.max(...e.despachos.map((d) => Number(d.id.slice(8)))) + 1;
+      const despacho = { id: 'FIC-DES-' + n, pedido: id, vehiculo: 'Camión ' + 'ABCD'[e.despachos.length % 4], etapa: ETAPAS[0] };
+      e.despachos.unshift(despacho);
+      return despacho.id;
+    }
+
+    // El pago cubre primero lo vencido; si no hay nada vencido, cubre lo que está por vencer.
+    function registrarPago(id) {
+      const c = cliente(id), vencido = c.vencido + c.vencidoMas60, pagado = vencido || c.porVencer;
+      if (vencido) { c.vencido = 0; c.vencidoMas60 = 0; } else c.porVencer = 0;
+      return pagado;
+    }
+    const recibirReposicion = (id) => { const p = producto(id); p.existencias += p.ventaMes; return p.ventaMes; };
+    function avanzarDespacho(id) {
+      const d = buscar('despachos', id), i = ETAPAS.indexOf(d.etapa);
+      if (i === ETAPAS.length - 1) fallar('DESPACHO_CERRADO', id);
+      return (d.etapa = ETAPAS[i + 1]);
+    }
+
+    return {
+      leer: () => copia(e), producto: (id) => copia(producto(id)), cliente: (id) => copia(cliente(id)), pedido: (id) => copia(pedido(id)),
+      totalPedido, saldo, cobertura, nivel, ventasMes, ventasMarca, ventasRegion, revisarPedido,
+      aprobarPedido, registrarPago, recibirReposicion, avanzarDespacho, reiniciar,
+      metaMes: () => suma(e.regiones, (r) => r.meta),
+      vencidoTotal: () => suma(e.clientes, (c) => c.vencido + c.vencidoMas60),
+      saldoTotal: () => suma(e.clientes, (c) => saldo(c.id)),
+    };
+  }
+
+  raiz.GestoFicticio = Object.freeze({ SELLO, MODO, ETAPAS, ErrorDemo, resolverModo, verificarEntorno, validarFixture, crearDemo });
+})(globalThis);
+</script>
+<script>
+// Vistas de la demo ficticia. Solo leen de crearDemo(); no conocen ninguna otra fuente de datos.
+function iniciarDemoFicticia(FIXTURE) {
+  'use strict';
+  const { resolverModo, verificarEntorno, crearDemo, ETAPAS } = globalThis.GestoFicticio;
+  const app = document.getElementById('app'), avisos = document.getElementById('avisos');
+  const nf = new Intl.NumberFormat('es-CO'), nf1 = new Intl.NumberFormat('es-CO', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+  const pesos = (v) => '$\u00a0' + nf.format(Math.round(v));
+  const mill = (v) => '$\u00a0' + nf1.format(v / 1e6) + '\u00a0M';
+  const pct = (v) => nf1.format(v * 100) + '\u00a0%';
+  const plural = (n, uno, varios) => n + ' ' + (n === 1 ? uno : varios);
+
+  const VISTAS = { inicio: 'Inicio', pedidos: 'Pedidos', inventario: 'Inventario', despachos: 'Despachos', cartera: 'Cartera', ventas: 'Ventas' };
+  let demo = null, vista = 'inicio', ordenes = {}, ultimo = null;
+
+  // Las listas se ordenan al entrar a la vista y conservan ese orden: la fila sobre la que se actúa no salta de lugar.
+  function ordenar(clave, lista, comparar) {
+    ordenes[clave] ??= [...lista].sort(comparar).map((x) => x.id);
+    return [...lista].sort((a, b) => ordenes[clave].indexOf(a.id) - ordenes[clave].indexOf(b.id));
+  }
+  const marca = (id) => demo.leer().marcas.find((m) => m.id === id);
+  const ESTADO = { critico: ['critico', '▼', 'Crítico'], reponer: ['alerta', '▲', 'Reponer'], bien: ['bien', '✓', 'Bien'] };
+  const sello = ([clase, icono, texto]) => `<span class="sello ${clase}"><span aria-hidden="true">${icono}</span> ${texto}</span>`;
+  const boton = (hacer, id, texto, clase) => `<button type="button" class="${clase || 'secundario'}" data-hacer="${hacer}" data-id="${esc(id)}">${esc(texto)}</button>`;
+  const ir = (destino, texto) => `<button type="button" class="enlace" data-ir="${destino}">${esc(texto)}</button>`;
+  const tabla = (titulo, columnas, filas) => `<div class="desliza" tabindex="0" role="region" aria-label="${esc(titulo)}"><table><thead><tr>${columnas.map(([t, c]) => `<th scope="col" class="${c || ''}">${t}</th>`).join('')}</tr></thead><tbody>${filas.map((f) => `<tr>${f.map((celda, i) => i ? `<td class="${columnas[i][1] || ''}" data-titulo="${columnas[i][0]}">${celda && `<div>${celda}</div>`}</td>` : `<th scope="row">${celda}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const doble = (a, b) => `${esc(a)}<small>${esc(b)}</small>`;
+
+  function barra(valor, maximo, meta) {
+    const x = (v) => (100 * Math.min(v, maximo) / maximo).toFixed(2) + '%';
+    return `<svg class="barra" aria-hidden="true"><rect class="pista" width="100%" height="12" y="4"/><rect class="dato" width="${x(valor)}" height="12" y="4" rx="4"/><rect class="dato" width="${valor > 0 ? 4 : 0}" height="12" y="4"/>${meta ? `<line class="meta" x1="${x(meta)}" x2="${x(meta)}" y1="0" y2="20"/>` : ''}</svg>`;
+  }
+
+  function motivo(m) {
+    if (m.tipo === 'cartera') return `Debe ${mill(m.valor)} vencidos hace más de 60 días. ${ir('cartera', 'Ver cartera')}`;
+    if (m.tipo === 'cupo') return `Supera el cupo del cliente en ${pesos(m.valor)}. ${ir('cartera', 'Ver cartera')}`;
+    return `Faltan ${plural(m.valor, 'unidad', 'unidades')} de ${esc(demo.producto(m.id).nombre)}. ${ir('inventario', 'Ver inventario')}`;
+  }
+
+  const pintar = {
+    inicio() {
+      const e = demo.leer(), porRevisar = e.pedidos.filter((p) => p.estado === 'por revisar');
+      const listos = porRevisar.filter((p) => demo.revisarPedido(p.id).aprobable), frenados = porRevisar.filter((p) => !demo.revisarPedido(p.id).aprobable);
+      const bajos = e.productos.filter((p) => demo.nivel(p.id) !== 'bien').sort((a, b) => demo.cobertura(a.id) - demo.cobertura(b.id));
+      const ficha = (titulo, valor, nota, destino) => `<button type="button" class="ficha" data-ir="${destino}"><span>${titulo}</span><strong>${valor}</strong><small>${nota}</small></button>`;
+      const pendientes = [
+        ...frenados.map((p) => `<li><b>${esc(demo.cliente(p.cliente).nombre)}</b> tiene frenado el pedido <span class="id">${esc(p.id)}</span>. ${motivo(demo.revisarPedido(p.id).motivos[0])}</li>`),
+        ...bajos.filter((p) => demo.nivel(p.id) === 'critico').map((p) => `<li><b>${esc(p.nombre)}</b> alcanza para ${nf1.format(demo.cobertura(p.id))} días de venta. ${ir('inventario', 'Ver inventario')}</li>`),
+      ];
+      return `<p class="entrada">${porRevisar.length ? `Hay ${plural(porRevisar.length, 'pedido', 'pedidos')} por revisar y ${listos.length === 1 ? '1 se puede' : listos.length + ' se pueden'} aprobar ya.` : 'No quedan pedidos por revisar.'}</p>
+        <div class="fichas">
+          ${ficha('Ventas del mes', mill(demo.ventasMes()), pct(demo.ventasMes() / demo.metaMes()) + ' de la meta', 'ventas')}
+          ${ficha('Pedidos por revisar', porRevisar.length, mill(porRevisar.reduce((s, p) => s + demo.totalPedido(p.id), 0)) + ' en total', 'pedidos')}
+          ${ficha('Productos por reponer', bajos.length, 'de ' + e.productos.length + ' en catálogo', 'inventario')}
+          ${ficha('Cartera vencida', mill(demo.vencidoTotal()), pct(demo.vencidoTotal() / (demo.saldoTotal() || 1)) + ' del saldo', 'cartera')}
+        </div>
+        <div class="dos"><section><h2>Ventas de los últimos 12 meses</h2><div id="tendencia"></div>
+          <details><summary>Ver como tabla</summary>${tabla('Ventas por mes', [['Mes'], ['Ventas', 'num']], serie().map((v, i) => [etiquetaMes(i), pesos(v)]))}</details></section>
+        <section><h2>Qué atender primero</h2>${pendientes.length ? `<ul class="pendientes">${pendientes.join('')}</ul>` : '<p>Todo está al día.</p>'}</section></div>`;
+    },
+    pedidos() {
+      const e = demo.leer(), orden = (p) => p.estado === 'aprobado' ? 2 : demo.revisarPedido(p.id).aprobable ? 0 : 1;
+      return `<p class="entrada">Un pedido se aprueba cuando hay inventario, el cliente tiene cupo y no debe nada con más de 60 días de vencido.</p>
+        <ul class="pedidos">${ordenar('pedidos', e.pedidos, (a, b) => orden(a) - orden(b)).map((p) => {
+          const r = demo.revisarPedido(p.id), listo = p.estado === 'aprobado';
+          return `<li><div><h2>${esc(demo.cliente(p.cliente).nombre)}</h2><small>${esc(p.id)}</small>
+            <p>${p.lineas.map((l) => nf.format(l.cantidad) + ' × ' + esc(demo.producto(l.producto).nombre)).join('<br>')}</p>${r.motivos.length && !listo ? `<ul class="motivos">${r.motivos.map((m) => `<li>${motivo(m)}</li>`).join('')}</ul>` : ''}</div>
+            <div class="cierre"><strong>${pesos(demo.totalPedido(p.id))}</strong>${listo ? sello(['bien', '✓', 'Aprobado']) : r.aprobable ? boton('aprobar', p.id, 'Aprobar pedido', 'primario') : sello(['critico', '■', 'Frenado'])}</div></li>`;
+        }).join('')}</ul>`;
+    },
+    inventario() {
+      const e = demo.leer();
+      return `<p class="entrada">La cobertura son los días de venta que alcanza a cubrir la existencia actual.</p>${tabla('Inventario', [['Producto'], ['Marca'], ['Existencias', 'num'], ['Cobertura', 'num'], ['Estado'], ['Acción']],
+        ordenar('productos', e.productos, (a, b) => demo.cobertura(a.id) - demo.cobertura(b.id)).map((p) => [doble(p.nombre, p.presentacion), esc(marca(p.marca).nombre), nf.format(p.existencias), nf1.format(demo.cobertura(p.id)) + ' días', sello(ESTADO[demo.nivel(p.id)]), demo.nivel(p.id) === 'bien' ? '' : boton('reponer', p.id, 'Recibir ' + nf.format(p.ventaMes))]))}`;
+    },
+    despachos() {
+      return `<p class="entrada">Cada pedido aprobado crea su despacho.</p>${tabla('Despachos', [['Despacho'], ['Cliente'], ['Vehículo'], ['Etapa'], ['Acción']],
+        demo.leer().despachos.map((d) => { const i = ETAPAS.indexOf(d.etapa); return [doble(d.id, d.pedido), esc(demo.cliente(demo.pedido(d.pedido).cliente).nombre), esc(d.vehiculo),
+          `<ol class="etapas" aria-label="Etapa actual: ${d.etapa}">${ETAPAS.map((t, k) => `<li class="${k < i ? 'hecha' : k === i ? 'actual' : ''}">${t}</li>`).join('')}</ol>`, i < 2 ? boton('avanzar', d.id, i ? 'Marcar entregado' : 'Enviar a ruta') : '']; }))}`;
+    },
+    cartera() {
+      return `<p class="entrada">El pago cubre primero lo vencido. Si no hay nada vencido, cubre lo que está por vencer.</p>${tabla('Cartera por cliente', [['Cliente'], ['Saldo', 'num'], ['Vencido hasta 60 días', 'num'], ['Vencido más de 60 días', 'num'], ['Cupo usado', 'ancha'], ['Acción']],
+        ordenar('clientes', demo.leer().clientes, (a, b) => b.vencidoMas60 - a.vencidoMas60 || b.vencido - a.vencido).map((c) => { const s = demo.saldo(c.id); return [doble(c.nombre, demo.leer().regiones.find((r) => r.id === c.region).nombre), mill(s), c.vencido ? mill(c.vencido) : '–', c.vencidoMas60 ? `<b class="rojo">${mill(c.vencidoMas60)}</b>` : '–',
+          `<span class="conbarra">${barra(s, c.cupo)}<span>${Math.round(100 * s / c.cupo)}\u00a0%<small>de ${mill(c.cupo)}</small></span></span>`, s ? boton('pagar', c.id, 'Registrar pago') : 'Al día']; }))}`;
+    },
+    ventas() {
+      const e = demo.leer(), reg = e.regiones.map((r) => ({ ...r, v: demo.ventasRegion(r.id) })), mar = e.marcas.map((m) => ({ ...m, v: demo.ventasMarca(m.id) })).sort((a, b) => b.v - a.v);
+      const tope = Math.max(...reg.flatMap((r) => [r.v, r.meta])), topeMarca = mar[0].v;
+      return `<p class="entrada">El mes va en ${mill(demo.ventasMes())}, ${pct(demo.ventasMes() / demo.metaMes())} de la meta.</p>
+        <section><h2>Por región</h2><p class="leyenda"><span class="m-dato"></span> Ventas <span class="m-meta"></span> Meta</p>${tabla('Ventas por región', [['Región'], ['Ventas y meta', 'ancha'], ['Ventas', 'num'], ['Meta', 'num'], ['Avance', 'num']], reg.map((r) => [esc(r.nombre), barra(r.v, tope, r.meta), mill(r.v), mill(r.meta), pct(r.v / r.meta)]))}</section>
+        <section><h2>Por marca</h2>${tabla('Ventas por marca', [['Marca'], ['Ventas', 'ancha'], ['Valor', 'num'], ['Parte del total', 'num']], mar.map((m) => [`<span class="monograma" aria-hidden="true">${esc(m.nombre.slice(0, 2))}</span><span>${doble(m.nombre, m.categoria)}</span>`, barra(m.v, topeMarca), mill(m.v), pct(m.v / demo.ventasMes())]))}</section>`;
+    },
+  };
+
+  const serie = () => [...demo.leer().historicoVentas, demo.ventasMes()];
+  const etiquetaMes = (i) => i === 11 ? 'Este mes' : 'Hace ' + plural(11 - i, 'mes', 'meses');
+
+  function pintarTendencia() {
+    const caja = document.getElementById('tendencia'); if (!caja) return;
+    const datos = serie(), W = Math.max(280, caja.clientWidth), H = 220, izq = 48, der = 64, arr = 14, aba = 26, tope = 600e6;
+    const x = (i) => izq + i * (W - izq - der) / 11, y = (v) => arr + (1 - v / tope) * (H - arr - aba);
+    const linea = datos.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('');
+    caja.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="Las ventas pasaron de ${mill(datos[0])} hace 11 meses a ${mill(datos[11])} este mes">
+      ${[0, 200, 400, 600].map((t) => `<line class="guia" x1="${izq}" x2="${W - der}" y1="${y(t * 1e6)}" y2="${y(t * 1e6)}"/><text x="${izq - 8}" y="${y(t * 1e6) + 4}" text-anchor="end">${t ? t + ' M' : '0'}</text>`).join('')}
+      <path class="area" d="${linea}L${x(11)} ${y(0)}L${x(0)} ${y(0)}Z"/><path class="linea" d="${linea}"/>
+      <line class="cruz" y1="${arr}" y2="${H - aba}" visibility="hidden"/><circle class="punto" r="5" cx="${x(11)}" cy="${y(datos[11])}"/>
+      <text class="fuerte" x="${x(11) + 10}" y="${y(datos[11]) + 4}">${nf1.format(datos[11] / 1e6)} M</text>
+      <text x="${x(0)}" y="${H - 6}">Hace 11 meses</text><text x="${x(11)}" y="${H - 6}" text-anchor="end">Este mes</text></svg><div class="globo" hidden></div>`;
+    const svg = caja.firstElementChild, globo = caja.lastElementChild, cruz = svg.querySelector('.cruz'), punto = svg.querySelector('.punto');
+    const marcar = (i) => { cruz.setAttribute('x1', x(i)); cruz.setAttribute('x2', x(i)); punto.setAttribute('cx', x(i)); punto.setAttribute('cy', y(datos[i])); };
+    svg.addEventListener('pointermove', (ev) => {
+      const i = Math.max(0, Math.min(11, Math.round((ev.clientX - svg.getBoundingClientRect().left - izq) / ((W - izq - der) / 11))));
+      marcar(i); cruz.setAttribute('visibility', 'visible'); globo.hidden = false; globo.textContent = etiquetaMes(i) + ': ' + mill(datos[i]);
+      globo.style.left = Math.max(0, Math.min(W - globo.offsetWidth, x(i) - globo.offsetWidth / 2)) + 'px';
+    });
+    svg.addEventListener('pointerleave', () => { marcar(11); cruz.setAttribute('visibility', 'hidden'); globo.hidden = true; });
+  }
+
+  function dibujar(enfocar) {
+    app.innerHTML = `<nav aria-label="Módulos"><p class="logo">Gesto <small>${esc(demo.leer().empresa.nombre)}</small></p>${Object.entries(VISTAS).map(([id, t]) => `<button type="button" data-ir="${id}"${id === vista ? ' aria-current="page"' : ''}>${t}</button>`).join('')}<button type="button" class="reinicio" data-hacer="reiniciar" data-id="">Reiniciar demo</button></nav><main><h1 tabindex="-1">${VISTAS[vista]}</h1>${pintar[vista]()}</main>`;
+    pintarTendencia();
+    if (enfocar) { app.querySelector('h1').focus({ preventScroll: true }); scrollTo(0, 0); }
+  }
+
+  const ACCIONES = {
+    aprobar: (id) => `Pedido ${id} aprobado. Se creó el despacho ${demo.aprobarPedido(id)}.`,
+    reponer: (id) => `Entraron ${nf.format(demo.recibirReposicion(id))} unidades de ${demo.producto(id).nombre}.`,
+    pagar: (id) => `Pago de ${demo.cliente(id).nombre} registrado: ${mill(demo.registrarPago(id))}.`,
+    avanzar: (id) => `Despacho ${id}: ${demo.avanzarDespacho(id).toLowerCase()}.`,
+    reiniciar: () => { demo.reiniciar(); vista = 'inicio'; ordenes = {}; recordar('replaceState'); return 'La demo volvió a su punto de partida.'; },
+  };
+
+  // El historial guarda solo el nombre de la vista, para que "Atrás" funcione dentro de la demo.
+  const recordar = (metodo) => { try { history[metodo]({ vista }, ''); } catch { /* visor sin historial: la demo funciona igual */ } };
+  function navegar(destino) { if (!Object.hasOwn(VISTAS, destino)) return; vista = destino; ordenes = {}; avisos.classList.remove('visible'); recordar('pushState'); dibujar(true); }
+
+  function entrar() {
+    verificarEntorno(window);
+    demo = crearDemo(FIXTURE);
+    recordar('replaceState');
+    dibujar(true);
+    addEventListener('popstate', (ev) => { vista = ev.state && Object.hasOwn(VISTAS, ev.state.vista) ? ev.state.vista : 'inicio'; ordenes = {}; avisos.classList.remove('visible'); dibujar(true); });
+    addEventListener('resize', pintarTendencia);
+  }
+
+  function portada() {
+    app.innerHTML = `<main class="portada"><p class="logo">Gesto</p><h1>Demo comercial con datos inventados</h1><p>La empresa, las marcas, los clientes y las cifras de este recorrido no existen. Nada de lo que hagas aquí se guarda ni sale de este navegador.</p><button type="button" class="primario" data-hacer="entrar" data-id="">Entrar a la demo ficticia</button></main>`;
+  }
+  function rechazar(error) {
+    app.innerHTML = `<main class="portada"><p class="logo">Gesto</p><h1>La demo no arrancó</h1><p>${esc(error.detalle || 'Ocurrió un error inesperado.')}</p><p><small>${esc(error.codigo || 'ERROR')}</small></p></main>`;
+  }
+
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-ir],[data-hacer]'); if (!b) return;
+    // Un doble clic o doble toque cuenta una vez: el segundo caería sobre el botón que apareció en ese lugar.
+    const repetido = ev.detail && ultimo && ev.timeStamp - ultimo.t < 500 && Math.hypot(ev.clientX - ultimo.x, ev.clientY - ultimo.y) < 24;
+    ultimo = { t: ev.timeStamp, x: ev.clientX, y: ev.clientY };
+    if (repetido) return;
+    if (b.dataset.ir) return navegar(b.dataset.ir);
+    if (b.dataset.hacer === 'entrar') { try { entrar(); } catch (error) { rechazar(error); } return; }
+    const mensaje = ACCIONES[b.dataset.hacer](b.dataset.id);
+    dibujar(b.dataset.hacer === 'reiniciar');
+    if (!ev.detail) (app.querySelector(`[data-hacer="${b.dataset.hacer}"][data-id="${b.dataset.id}"]`) || app.querySelector('h1')).focus({ preventScroll: true });
+    avisos.textContent = mensaje; avisos.classList.add('visible');
+    clearTimeout(avisos.reloj); avisos.reloj = setTimeout(() => avisos.classList.remove('visible'), 4500);
+  });
+
+  try { if (resolverModo(location.search)) entrar(); else portada(); } catch (error) { rechazar(error); }
+}
+iniciarDemoFicticia({"sello":"GESTO-DEMO-FICTICIA-V1","empresa":{"id":"FIC-EMP-01","nombre":"Orvandela Campo","actividad":"Distribuidora inventada de insumos para el campo"},"historicoVentas":[318400000,326900000,339700000,331200000,352800000,361500000,357300000,378600000,391900000,402700000,414300000],"marcas":[{"id":"FIC-MAR-01","nombre":"Zurimela","categoria":"Semillas"},{"id":"FIC-MAR-02","nombre":"Pelumbra","categoria":"Suelo"},{"id":"FIC-MAR-03","nombre":"Kiruvel","categoria":"Riego"},{"id":"FIC-MAR-04","nombre":"Tamberiz","categoria":"Herramientas"},{"id":"FIC-MAR-05","nombre":"Murvendo","categoria":"Empaque"},{"id":"FIC-MAR-06","nombre":"Fenquilla","categoria":"Cubiertas"}],"productos":[{"id":"FIC-PRO-01","marca":"FIC-MAR-01","nombre":"Semilla Alborina","presentacion":"Saco de 20 kg","precio":186400,"existencias":640,"ventaMes":420},{"id":"FIC-PRO-02","marca":"FIC-MAR-01","nombre":"Semilla Brizunda","presentacion":"Saco de 10 kg","precio":142300,"existencias":138,"ventaMes":360},{"id":"FIC-PRO-03","marca":"FIC-MAR-02","nombre":"Enmienda Terrumbra","presentacion":"Saco de 40 kg","precio":73800,"existencias":980,"ventaMes":690},{"id":"FIC-PRO-04","marca":"FIC-MAR-02","nombre":"Compost Humarela","presentacion":"Saco de 25 kg","precio":48600,"existencias":1130,"ventaMes":870},{"id":"FIC-PRO-05","marca":"FIC-MAR-03","nombre":"Cinta de goteo Hilagua","presentacion":"Rollo de 500 m","precio":312700,"existencias":88,"ventaMes":130},{"id":"FIC-PRO-06","marca":"FIC-MAR-03","nombre":"Aspersor Brisote","presentacion":"Caja de 12","precio":167900,"existencias":46,"ventaMes":150},{"id":"FIC-PRO-07","marca":"FIC-MAR-03","nombre":"Filtro Clarondo","presentacion":"Unidad","precio":94200,"existencias":34,"ventaMes":180},{"id":"FIC-PRO-08","marca":"FIC-MAR-04","nombre":"Azada Rondelia","presentacion":"Unidad","precio":58300,"existencias":270,"ventaMes":310},{"id":"FIC-PRO-09","marca":"FIC-MAR-04","nombre":"Tijera de poda Filune","presentacion":"Unidad","precio":67100,"existencias":152,"ventaMes":240},{"id":"FIC-PRO-10","marca":"FIC-MAR-05","nombre":"Malla Cosechal","presentacion":"Rollo de 100 m","precio":129500,"existencias":118,"ventaMes":210},{"id":"FIC-PRO-11","marca":"FIC-MAR-05","nombre":"Costal Fibrante","presentacion":"Paquete de 50","precio":81700,"existencias":64,"ventaMes":330},{"id":"FIC-PRO-12","marca":"FIC-MAR-06","nombre":"Cubierta Solenda","presentacion":"Rollo de 50 m","precio":204600,"existencias":97,"ventaMes":160}],"regiones":[{"id":"FIC-REG-01","nombre":"Valle Cobrizal","participacion":31,"meta":128500000},{"id":"FIC-REG-02","nombre":"Costa Lumbrela","participacion":23,"meta":112400000},{"id":"FIC-REG-03","nombre":"Altos de Numbarel","participacion":19,"meta":79600000},{"id":"FIC-REG-04","nombre":"Llano Verdelio","participacion":16,"meta":74300000},{"id":"FIC-REG-05","nombre":"Ribera Ocarinda","participacion":11,"meta":48700000}],"clientes":[{"id":"FIC-CLI-01","nombre":"Almacén Farolindo","region":"FIC-REG-01","cupo":58500000,"porVencer":17300000,"vencido":0,"vencidoMas60":0},{"id":"FIC-CLI-02","nombre":"Cooperativa Trompazul","region":"FIC-REG-01","cupo":74200000,"porVencer":28900000,"vencido":4700000,"vencidoMas60":0},{"id":"FIC-CLI-03","nombre":"Comercial Lirondel","region":"FIC-REG-02","cupo":46800000,"porVencer":13600000,"vencido":2100000,"vencidoMas60":6300000},{"id":"FIC-CLI-04","nombre":"Finca Cometaria","region":"FIC-REG-03","cupo":27700000,"porVencer":6800000,"vencido":0,"vencidoMas60":0},{"id":"FIC-CLI-05","nombre":"Depósito Surcamil","region":"FIC-REG-04","cupo":61300000,"porVencer":23400000,"vencido":7900000,"vencidoMas60":0},{"id":"FIC-CLI-06","nombre":"Tienda Rastrocanto","region":"FIC-REG-05","cupo":16900000,"porVencer":9200000,"vencido":0,"vencidoMas60":0},{"id":"FIC-CLI-07","nombre":"Provisiones Lunarral","region":"FIC-REG-02","cupo":39400000,"porVencer":14700000,"vencido":0,"vencidoMas60":0},{"id":"FIC-CLI-08","nombre":"Granero Ventisqui","region":"FIC-REG-03","cupo":44600000,"porVencer":19800000,"vencido":3400000,"vencidoMas60":0},{"id":"FIC-CLI-09","nombre":"Surtidora Piedramansa","region":"FIC-REG-04","cupo":33200000,"porVencer":11900000,"vencido":0,"vencidoMas60":3800000},{"id":"FIC-CLI-10","nombre":"Huerta Colibranda","region":"FIC-REG-05","cupo":22300000,"porVencer":5600000,"vencido":0,"vencidoMas60":0}],"pedidos":[{"id":"FIC-PED-101","cliente":"FIC-CLI-01","estado":"por revisar","lineas":[{"producto":"FIC-PRO-01","cantidad":45},{"producto":"FIC-PRO-08","cantidad":20}]},{"id":"FIC-PED-102","cliente":"FIC-CLI-03","estado":"por revisar","lineas":[{"producto":"FIC-PRO-03","cantidad":110}]},{"id":"FIC-PED-103","cliente":"FIC-CLI-04","estado":"por revisar","lineas":[{"producto":"FIC-PRO-07","cantidad":50}]},{"id":"FIC-PED-104","cliente":"FIC-CLI-02","estado":"por revisar","lineas":[{"producto":"FIC-PRO-05","cantidad":18},{"producto":"FIC-PRO-10","cantidad":25}]},{"id":"FIC-PED-105","cliente":"FIC-CLI-06","estado":"por revisar","lineas":[{"producto":"FIC-PRO-12","cantidad":40}]},{"id":"FIC-PED-106","cliente":"FIC-CLI-08","estado":"por revisar","lineas":[{"producto":"FIC-PRO-04","cantidad":160}]},{"id":"FIC-PED-098","cliente":"FIC-CLI-07","estado":"aprobado","lineas":[{"producto":"FIC-PRO-02","cantidad":40}]},{"id":"FIC-PED-099","cliente":"FIC-CLI-05","estado":"aprobado","lineas":[{"producto":"FIC-PRO-03","cantidad":200}]},{"id":"FIC-PED-100","cliente":"FIC-CLI-10","estado":"aprobado","lineas":[{"producto":"FIC-PRO-09","cantidad":30}]}],"despachos":[{"id":"FIC-DES-41","pedido":"FIC-PED-098","vehiculo":"Camión A","etapa":"En ruta"},{"id":"FIC-DES-42","pedido":"FIC-PED-099","vehiculo":"Camión B","etapa":"Preparando"},{"id":"FIC-DES-43","pedido":"FIC-PED-100","vehiculo":"Camión C","etapa":"Entregado"}]});
+</script>
+</body>
+</html>

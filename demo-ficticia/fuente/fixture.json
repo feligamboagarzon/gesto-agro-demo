@@ -1,0 +1,62 @@
+{
+  "sello": "GESTO-DEMO-FICTICIA-V1",
+  "empresa": { "id": "FIC-EMP-01", "nombre": "Orvandela Campo", "actividad": "Distribuidora inventada de insumos para el campo" },
+  "historicoVentas": [318400000, 326900000, 339700000, 331200000, 352800000, 361500000, 357300000, 378600000, 391900000, 402700000, 414300000],
+  "marcas": [
+    { "id": "FIC-MAR-01", "nombre": "Zurimela", "categoria": "Semillas" },
+    { "id": "FIC-MAR-02", "nombre": "Pelumbra", "categoria": "Suelo" },
+    { "id": "FIC-MAR-03", "nombre": "Kiruvel", "categoria": "Riego" },
+    { "id": "FIC-MAR-04", "nombre": "Tamberiz", "categoria": "Herramientas" },
+    { "id": "FIC-MAR-05", "nombre": "Murvendo", "categoria": "Empaque" },
+    { "id": "FIC-MAR-06", "nombre": "Fenquilla", "categoria": "Cubiertas" }
+  ],
+  "productos": [
+    { "id": "FIC-PRO-01", "marca": "FIC-MAR-01", "nombre": "Semilla Alborina", "presentacion": "Saco de 20 kg", "precio": 186400, "existencias": 640, "ventaMes": 420 },
+    { "id": "FIC-PRO-02", "marca": "FIC-MAR-01", "nombre": "Semilla Brizunda", "presentacion": "Saco de 10 kg", "precio": 142300, "existencias": 138, "ventaMes": 360 },
+    { "id": "FIC-PRO-03", "marca": "FIC-MAR-02", "nombre": "Enmienda Terrumbra", "presentacion": "Saco de 40 kg", "precio": 73800, "existencias": 980, "ventaMes": 690 },
+    { "id": "FIC-PRO-04", "marca": "FIC-MAR-02", "nombre": "Compost Humarela", "presentacion": "Saco de 25 kg", "precio": 48600, "existencias": 1130, "ventaMes": 870 },
+    { "id": "FIC-PRO-05", "marca": "FIC-MAR-03", "nombre": "Cinta de goteo Hilagua", "presentacion": "Rollo de 500 m", "precio": 312700, "existencias": 88, "ventaMes": 130 },
+    { "id": "FIC-PRO-06", "marca": "FIC-MAR-03", "nombre": "Aspersor Brisote", "presentacion": "Caja de 12", "precio": 167900, "existencias": 46, "ventaMes": 150 },
+    { "id": "FIC-PRO-07", "marca": "FIC-MAR-03", "nombre": "Filtro Clarondo", "presentacion": "Unidad", "precio": 94200, "existencias": 34, "ventaMes": 180 },
+    { "id": "FIC-PRO-08", "marca": "FIC-MAR-04", "nombre": "Azada Rondelia", "presentacion": "Unidad", "precio": 58300, "existencias": 270, "ventaMes": 310 },
+    { "id": "FIC-PRO-09", "marca": "FIC-MAR-04", "nombre": "Tijera de poda Filune", "presentacion": "Unidad", "precio": 67100, "existencias": 152, "ventaMes": 240 },
+    { "id": "FIC-PRO-10", "marca": "FIC-MAR-05", "nombre": "Malla Cosechal", "presentacion": "Rollo de 100 m", "precio": 129500, "existencias": 118, "ventaMes": 210 },
+    { "id": "FIC-PRO-11", "marca": "FIC-MAR-05", "nombre": "Costal Fibrante", "presentacion": "Paquete de 50", "precio": 81700, "existencias": 64, "ventaMes": 330 },
+    { "id": "FIC-PRO-12", "marca": "FIC-MAR-06", "nombre": "Cubierta Solenda", "presentacion": "Rollo de 50 m", "precio": 204600, "existencias": 97, "ventaMes": 160 }
+  ],
+  "regiones": [
+    { "id": "FIC-REG-01", "nombre": "Valle Cobrizal", "participacion": 31, "meta": 128500000 },
+    { "id": "FIC-REG-02", "nombre": "Costa Lumbrela", "participacion": 23, "meta": 112400000 },
+    { "id": "FIC-REG-03", "nombre": "Altos de Numbarel", "participacion": 19, "meta": 79600000 },
+    { "id": "FIC-REG-04", "nombre": "Llano Verdelio", "participacion": 16, "meta": 74300000 },
+    { "id": "FIC-REG-05", "nombre": "Ribera Ocarinda", "participacion": 11, "meta": 48700000 }
+  ],
+  "clientes": [
+    { "id": "FIC-CLI-01", "nombre": "Almacén Farolindo", "region": "FIC-REG-01", "cupo": 58500000, "porVencer": 17300000, "vencido": 0, "vencidoMas60": 0 },
+    { "id": "FIC-CLI-02", "nombre": "Cooperativa Trompazul", "region": "FIC-REG-01", "cupo": 74200000, "porVencer": 28900000, "vencido": 4700000, "vencidoMas60": 0 },
+    { "id": "FIC-CLI-03", "nombre": "Comercial Lirondel", "region": "FIC-REG-02", "cupo": 46800000, "porVencer": 13600000, "vencido": 2100000, "vencidoMas60": 6300000 },
+    { "id": "FIC-CLI-04", "nombre": "Finca Cometaria", "region": "FIC-REG-03", "cupo": 27700000, "porVencer": 6800000, "vencido": 0, "vencidoMas60": 0 },
+    { "id": "FIC-CLI-05", "nombre": "Depósito Surcamil", "region": "FIC-REG-04", "cupo": 61300000, "porVencer": 23400000, "vencido": 7900000, "vencidoMas60": 0 },
+    { "id": "FIC-CLI-06", "nombre": "Tienda Rastrocanto", "region": "FIC-REG-05", "cupo": 16900000, "porVencer": 9200000, "vencido": 0, "vencidoMas60": 0 },
+    { "id": "FIC-CLI-07", "nombre": "Provisiones Lunarral", "region": "FIC-REG-02", "cupo": 39400000, "porVencer": 14700000, "vencido": 0, "vencidoMas60": 0 },
+    { "id": "FIC-CLI-08", "nombre": "Granero Ventisqui", "region": "FIC-REG-03", "cupo": 44600000, "porVencer": 19800000, "vencido": 3400000, "vencidoMas60": 0 },
+    { "id": "FIC-CLI-09", "nombre": "Surtidora Piedramansa", "region": "FIC-REG-04", "cupo": 33200000, "porVencer": 11900000, "vencido": 0, "vencidoMas60": 3800000 },
+    { "id": "FIC-CLI-10", "nombre": "Huerta Colibranda", "region": "FIC-REG-05", "cupo": 22300000, "porVencer": 5600000, "vencido": 0, "vencidoMas60": 0 }
+  ],
+  "pedidos": [
+    { "id": "FIC-PED-101", "cliente": "FIC-CLI-01", "estado": "por revisar", "lineas": [{ "producto": "FIC-PRO-01", "cantidad": 45 }, { "producto": "FIC-PRO-08", "cantidad": 20 }] },
+    { "id": "FIC-PED-102", "cliente": "FIC-CLI-03", "estado": "por revisar", "lineas": [{ "producto": "FIC-PRO-03", "cantidad": 110 }] },
+    { "id": "FIC-PED-103", "cliente": "FIC-CLI-04", "estado": "por revisar", "lineas": [{ "producto": "FIC-PRO-07", "cantidad": 50 }] },
+    { "id": "FIC-PED-104", "cliente": "FIC-CLI-02", "estado": "por revisar", "lineas": [{ "producto": "FIC-PRO-05", "cantidad": 18 }, { "producto": "FIC-PRO-10", "cantidad": 25 }] },
+    { "id": "FIC-PED-105", "cliente": "FIC-CLI-06", "estado": "por revisar", "lineas": [{ "producto": "FIC-PRO-12", "cantidad": 40 }] },
+    { "id": "FIC-PED-106", "cliente": "FIC-CLI-08", "estado": "por revisar", "lineas": [{ "producto": "FIC-PRO-04", "cantidad": 160 }] },
+    { "id": "FIC-PED-098", "cliente": "FIC-CLI-07", "estado": "aprobado", "lineas": [{ "producto": "FIC-PRO-02", "cantidad": 40 }] },
+    { "id": "FIC-PED-099", "cliente": "FIC-CLI-05", "estado": "aprobado", "lineas": [{ "producto": "FIC-PRO-03", "cantidad": 200 }] },
+    { "id": "FIC-PED-100", "cliente": "FIC-CLI-10", "estado": "aprobado", "lineas": [{ "producto": "FIC-PRO-09", "cantidad": 30 }] }
+  ],
+  "despachos": [
+    { "id": "FIC-DES-41", "pedido": "FIC-PED-098", "vehiculo": "Camión A", "etapa": "En ruta" },
+    { "id": "FIC-DES-42", "pedido": "FIC-PED-099", "vehiculo": "Camión B", "etapa": "Preparando" },
+    { "id": "FIC-DES-43", "pedido": "FIC-PED-100", "vehiculo": "Camión C", "etapa": "Entregado" }
+  ]
+}
